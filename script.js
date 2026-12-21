@@ -58,7 +58,7 @@ const loop = setInterval(_ => {
     }
   };
   if (keys["e"]) if (!love) x = getRandomInt(0, 1300), y = getRandomInt(0, 590);
-  if (keys["shift"] && cool < 0) {
+  if (keys["shift"] && cool < 0 && Math.abs(y - papy) < 500 && Math.abs(x - papx) < 500) {
     papspeed = 0.5;
     love = true;
     x += (papx - x) * 0.05;
