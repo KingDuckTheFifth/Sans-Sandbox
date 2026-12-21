@@ -18,6 +18,7 @@ let spaghettiActive = false;
 let papspeed = 1
 let fall = false;
 let cool = 0;
+let bones = 3;
 bone.style.display = "none";
 spaghetti.style.display = "none";
 
@@ -40,8 +41,9 @@ const loop = setInterval(_ => {
   if (keys["a"]) x_movement-= 2;
   if (keys["s"]) y_movement+= 2;
   if (keys["w"]) y_movement-= 2;
-  if (keys["q"] && !boneActive) {
+  if (keys["q"] && !boneActive && bones >= 1) {
     boneActive = true;
+    bones -= 1
     boney = y;
     bonex = x;
     bone.style.display = "block";
@@ -116,4 +118,7 @@ const loop = setInterval(_ => {
   if (papy <= 0) papy = 0;
   if (papy >= window.innerHeight - 100) papy = window.innerHeight - 100;
   cool--
+  if (bones < 3) {
+    bones+= 0.002
+  }
 }, 16);
