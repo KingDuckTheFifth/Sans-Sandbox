@@ -34,6 +34,7 @@ let blasterangle = Math.atan2(blasterdistancey, blasterdistancex) * (180 / Math.
 let num = 0;
 let laserTimer = 0;
 let laserWidth = 0;
+let laserStart = 0;
 laser.style.display = "none";
 bone.style.display = "none";
 spaghetti.style.display = "none";
@@ -76,12 +77,15 @@ const loop = setInterval(_ => {
     };
     if (keys["e"]) if (!love) x = getRandomInt(0, window.innerWidth - 50), y = getRandomInt(0, window.innerHeight - 70);
     if (keys["r"] && !love && bones >= 2) {
+      blasterx = x;
+      blastery = y;
+      blasterdistancex = papx - blasterx
+      blasterdistancey = papy - blastery
+      blasterangle = Math.atan2(blasterdistancey, blasterdistancex) * (180 / Math.PI);
       bones -= 2;
       laserWidth = 0;
       blasterActive = true;
       blaster.style.display = "block";
-      blasterx = x;
-      blastery = y;
       num = 0;
 
     }
@@ -99,20 +103,29 @@ const loop = setInterval(_ => {
       blaster.style.transform = `rotate(${num - 90}deg)`;
 
       if (Math.abs(blasterangle - num) < 3) {
-        laserTimer = 20
-        laser.style.display = "block";
+        laserTimer = 50
+        laserStart = 15;
+        if (laserStart < 0) {
+          laser.style.display = "block";
+          laser.style.top = (blastery + 10) + "px";
+          laser.style.left = (blasterx + 25) + "px";
+          laser.style.transform = `rotate(${num}deg)`;
+        }
+      }
+    } else {
+      if (laserStart < 0) {
         laser.style.top = (blastery + 10) + "px";
         laser.style.left = (blasterx + 25) + "px";
         laser.style.transform = `rotate(${num}deg)`;
-      }
-    } else {
-      laserWidth += 80
-      laser.style.width = laserWidth + "px";
-
-      if (Math.abs(blasterangle - num) < 10) {
-        cool = 100;
-        papx_movement = getRandomInt(-50, 50);
-        papy_movement = getRandomInt(-50, 50);
+        laser.style.display = "block"
+        laserWidth += 80;
+        laser.style.width = laserWidth + "px";
+        let currentAngle = Math.atan2(papy - blastery, papx - blasterx) * (180 / Math.PI);
+        if (Math.abs(currentAngle - num) < 8) {
+          cool = 100;
+          papx_movement = getRandomInt(-50, 50);
+          papy_movement = getRandomInt(-50, 50);
+        }
       }
       laserTimer--
       if (laserTimer <= 0) {
@@ -184,9 +197,6 @@ const loop = setInterval(_ => {
   y += y_movement;
   papx += papx_movement;
   papy += papy_movement;
-  blasterdistancex = papx - blasterx
-  blasterdistancey = papy - blastery
-  blasterangle = Math.atan2(blasterdistancey, blasterdistancex) * (180 / Math.PI);
   if (x < -50) x = window.innerWidth;
   if (x > window.innerWidth) x = -50;
   if (y < -70) y = window.innerHeight;  
@@ -202,6 +212,7 @@ const loop = setInterval(_ => {
   if (papy >= window.innerHeight - 100) papy = window.innerHeight - 100;
   cool--
   frozen--
+  laserStart--
   if (bones < 3) {
     bones+= 0.004
   }
