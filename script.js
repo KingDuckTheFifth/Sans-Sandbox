@@ -78,7 +78,7 @@ const loop = setInterval(_ => {
       cool = 100;
     }
   }
-  if (keys["shift"] && cool < 0 && Math.abs(y - papy) < 500 && Math.abs(x - papx) < 500) {
+  if (keys["shift"] && cool < 0 && Math.abs(y - papy) < 500 && Math.abs(x - papx) < 500 && !spaghettiActive) {
     papspeed = 0.5;
     love = true;
     x += (papx - x) * 0.05;
@@ -87,7 +87,7 @@ const loop = setInterval(_ => {
     love = false;
     papspeed = 1;
   };
-  if (keys["/"] && cool < 0){
+  if (keys["/"] && cool < 0 && !spaghettiActive){
     y_movement += 5, fall = true;
   } else {
     fall = false;
