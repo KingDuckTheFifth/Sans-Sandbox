@@ -21,6 +21,7 @@ let blasterx = 0, blastery = 0;
 let love = false;
 let boneangle = 0;
 let boneActive = false;
+let boneActiveAttack = false;
 let spaghettiActive = false;
 let papspeed = 1
 let fall = false;
@@ -35,6 +36,9 @@ let num = 0;
 let laserTimer = 0;
 let laserWidth = 0;
 let laserStart = 0;
+let dashCool = 0;
+let boneSize = 1.0;
+let boneAttackCooldown = 1000;
 laser.style.display = "none";
 bone.style.display = "none";
 spaghetti.style.display = "none";
@@ -68,7 +72,7 @@ const loop = setInterval(_ => {
     if (keys["a"]) x_movement-= 2;
     if (keys["s"]) y_movement+= 2;
     if (keys["w"]) y_movement-= 2;
-    if (keys["q"] && !boneActive && bones >= 1) {
+    if (keys["q"] && !boneActive && bones >= 1 && !boneActiveAttack) {
       boneActive = true;
       bones -= 1
       boney = y;
@@ -138,6 +142,7 @@ const loop = setInterval(_ => {
   }
 
   if (boneActive) {
+    boneSize = 1;
     bonex += (papx - bonex) * 0.08;
     boney += (papy - boney) * 0.08;
     if (Math.abs(papx - bonex) < 15 && Math.abs(papy - boney) < 15) {
@@ -157,7 +162,36 @@ const loop = setInterval(_ => {
     love = false;
     papspeed = 1;
   };
-  if (keys["/"] && cool < 0 && !spaghettiActive){
+  if (keys["."] && dashCool < 0) {
+    dashCool = 50;
+    papx_movement *= 4;
+    papy_movement *= 4;
+  }
+  if (keys["enter"] && cool < 0 && !boneActive && !boneActiveAttack && boneAttackCooldown < 0) {
+    boneSize = 15;
+    boneActiveAttack = true;
+    bone.style.display = "block";
+  }
+  if (boneActiveAttack) {
+    boneAttackCooldown = 1000;
+    let hitRadius = 15 * boneSize;
+    if (Math.abs(x - bonex) < hitRadius && Math.abs(y - boney) < hitRadius) {
+    x_movement = getRandomInt(-60, 60);
+    y_movement = getRandomInt(-60, 60);
+    }
+    boneangle += 15;;
+    bonex = papx + 15;
+    boney = papy + 25;
+    if (boneSize > 1) {
+      boneSize -= 0.2;
+    }
+    if (boneSize <= 1) {
+      boneSize = 1;
+      bone.style.display = "none";
+      boneActiveAttack = false;
+    }
+  }
+  if (keys["/"] && cool < 0 && !spaghettiActive) {
     y_movement += 5, fall = true;
   } else {
     fall = false;
@@ -169,8 +203,8 @@ const loop = setInterval(_ => {
     spaghetti.style.display = "block";
   };
   if (spaghettiActive) {
-    spaghettix += (x - spaghettix) * 0.08;
-    spaghettiy += (y - spaghettiy) * 0.08;
+    spaghettix += (x - spaghettix) * 0.10;
+    spaghettiy += (y - spaghettiy) * 0.10;
     if (Math.abs(x - spaghettix) < 15 && Math.abs(y - spaghettiy) < 15) {
       spaghettiActive = false;
       spaghetti.style.display = "none";
@@ -178,7 +212,7 @@ const loop = setInterval(_ => {
     }
   };
   boneangle += 15;
-  bone.style.transform = `rotate(${boneangle}deg)`;
+  bone.style.transform = `scale(${boneSize}) rotate(${boneangle}deg)`
   box.style.top = y + "px";
   box.style.left = x + "px";
   pap.style.top = papy + "px";
@@ -212,8 +246,10 @@ const loop = setInterval(_ => {
   if (papy >= window.innerHeight - 100) papy = window.innerHeight - 100;
   cool--
   frozen--
+  dashCool--
   laserStart--
+  boneAttackCooldown--
   if (bones < 3) {
-    bones+= 0.004
+    bones+= 0.002
   }
 }, 16);

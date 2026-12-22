@@ -12,6 +12,7 @@ body {
   background-image: url("bone.png");
   width: 30px;
   height: 30px;
+  z-index: -1;
 } #spaghetti {
   background-image: url("spaghetti.png");
   width: 40px;
