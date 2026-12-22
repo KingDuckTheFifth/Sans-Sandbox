@@ -135,7 +135,7 @@ const loop = setInterval(_ => {
       spaghetti.style.display = "none";
     }
   }
-  if (keys["shift"] && cool < 0 && Math.abs(y - papy) < window.innerWidth*0.35 && Math.abs(x - papx) < window.innerWidth*0.35 && !spaghettiActive) {
+  if (keys["shift"] && cool < 0 && Math.abs(y - papy) < window.innerWidth*0.35 && Math.abs(x - papx) < window.innerWidth*0.35) {
     papspeed = 0.5;
     love = true;
     x += (papx - x) * 0.05;
