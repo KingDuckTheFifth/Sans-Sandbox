@@ -62,7 +62,7 @@ const loop = setInterval(_ => {
       bonex = x;
       bone.style.display = "block";
     };
-    if (keys["e"]) if (!love) x = getRandomInt(0, 1300), y = getRandomInt(0, 590);
+    if (keys["e"]) if (!love) x = getRandomInt(0, window.innerWidth - 50), y = getRandomInt(0, window.innerHeight - 70);
   } else {
     box.style.filter = "sepia(100%) hue-rotate(170deg) saturate(400%) brightness(1.3)";
     x_movement = 0;
@@ -80,7 +80,7 @@ const loop = setInterval(_ => {
       spaghetti.style.display = "none";
     }
   }
-  if (keys["shift"] && cool < 0 && Math.abs(y - papy) < 500 && Math.abs(x - papx) < 500 && !spaghettiActive) {
+  if (keys["shift"] && cool < 0 && Math.abs(y - papy) < window.innerWidth*0.35 && Math.abs(x - papx) < window.innerWidth*0.35 && !spaghettiActive) {
     papspeed = 0.5;
     love = true;
     x += (papx - x) * 0.05;
