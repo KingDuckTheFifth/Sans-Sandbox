@@ -76,6 +76,8 @@ const loop = setInterval(_ => {
       boneActive = false;
       bone.style.display = "none";
       cool = 100;
+      spaghettiActive = false;
+      spaghetti.style.display = "none";
     }
   }
   if (keys["shift"] && cool < 0 && Math.abs(y - papy) < 500 && Math.abs(x - papx) < 500 && !spaghettiActive) {
