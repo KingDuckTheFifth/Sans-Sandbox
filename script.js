@@ -2,6 +2,10 @@ const box = document.querySelector("#movingbox");
 const pap = document.querySelector("#papyrus");
 const bone = document.querySelector("#bone");
 const spaghetti = document.querySelector("#spaghetti");
+const music = new Audio("song.mp3");
+music.loop = true;
+music.volume = 0.5;
+let musicStarted = false;
 let x_movement = 0;
 let y_movement = 0;
 let papx_movement = 0;
@@ -23,7 +27,13 @@ bone.style.display = "none";
 spaghetti.style.display = "none";
 
 const keys = {};
-window.addEventListener("keydown", (e) => keys[e.key.toLowerCase()] = true);
+window.addEventListener("keydown", (e) => {
+  keys[e.key.toLowerCase()] = true;
+  if (!musicStarted) {
+    music.play();
+    musicStarted = true;
+  }
+});
 window.addEventListener("keyup", (e) => keys[e.key.toLowerCase()] = false);
 
 function getRandomInt(min, max) {
