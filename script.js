@@ -92,7 +92,7 @@ const loop = setInterval(_ => {
   } else {
     fall = false;
   }
-  if (keys["'"] && !spaghettiActive) {
+  if (keys["'"] && !spaghettiActive && frozen <= 0) {
     spaghettiActive = true;
     spaghettiy = papy;
     spaghettix = papx;
