@@ -23,6 +23,7 @@ let papspeed = 1
 let fall = false;
 let cool = 0;
 let bones = 3;
+let frozen = 0;
 bone.style.display = "none";
 spaghetti.style.display = "none";
 
@@ -47,17 +48,27 @@ const loop = setInterval(_ => {
   if (keys["arrowleft"]) papx_movement-= papspeed;
   if (keys["arrowdown"]) papy_movement+= papspeed;
   if (keys["arrowup"]) papy_movement-= papspeed;
-  if (keys["d"]) x_movement+= 2;
-  if (keys["a"]) x_movement-= 2;
-  if (keys["s"]) y_movement+= 2;
-  if (keys["w"]) y_movement-= 2;
-  if (keys["q"] && !boneActive && bones >= 1) {
-    boneActive = true;
-    bones -= 1
-    boney = y;
-    bonex = x;
-    bone.style.display = "block";
-  };
+
+  if (frozen <= 0) {
+    box.style.filter = "none";
+    if (keys["d"]) x_movement+= 2;
+    if (keys["a"]) x_movement-= 2;
+    if (keys["s"]) y_movement+= 2;
+    if (keys["w"]) y_movement-= 2;
+    if (keys["q"] && !boneActive && bones >= 1) {
+      boneActive = true;
+      bones -= 1
+      boney = y;
+      bonex = x;
+      bone.style.display = "block";
+    };
+    if (keys["e"]) if (!love) x = getRandomInt(0, 1300), y = getRandomInt(0, 590);
+  } else {
+    box.style.filter = "sepia(100%) hue-rotate(170deg) saturate(400%) brightness(1.3)";
+    x_movement = 0;
+    y_movement = 0;
+  }
+
   if (boneActive) {
     bonex += (papx - bonex) * 0.08;
     boney += (papy - boney) * 0.08;
@@ -66,8 +77,7 @@ const loop = setInterval(_ => {
       bone.style.display = "none";
       cool = 100;
     }
-  };
-  if (keys["e"]) if (!love) x = getRandomInt(0, 1300), y = getRandomInt(0, 590);
+  }
   if (keys["shift"] && cool < 0 && Math.abs(y - papy) < 500 && Math.abs(x - papx) < 500) {
     papspeed = 0.5;
     love = true;
@@ -94,6 +104,7 @@ const loop = setInterval(_ => {
     if (Math.abs(x - spaghettix) < 15 && Math.abs(y - spaghettiy) < 15) {
       spaghettiActive = false;
       spaghetti.style.display = "none";
+      frozen = 100;
     }
   };
   boneangle += 15;
@@ -128,6 +139,7 @@ const loop = setInterval(_ => {
   if (papy <= 0) papy = 0;
   if (papy >= window.innerHeight - 100) papy = window.innerHeight - 100;
   cool--
+  frozen--
   if (bones < 3) {
     bones+= 0.002
   }
