@@ -2,6 +2,8 @@ const box = document.querySelector("#movingbox");
 const pap = document.querySelector("#papyrus");
 const bone = document.querySelector("#bone");
 const spaghetti = document.querySelector("#spaghetti");
+const blaster = document.querySelector("#blaster");
+const laser = document.querySelector("#laser");
 const music = new Audio("song.mp3");
 music.loop = true;
 music.volume = 0.5;
@@ -15,6 +17,7 @@ let x = 100, y = 200;
 let papx = 150, papy = 200;
 let bonex = 0, boney = 0;
 let spaghettix = 0, spaghettiy = 0;
+let blasterx = 0, blastery = 0;
 let love = false;
 let boneangle = 0;
 let boneActive = false;
@@ -24,8 +27,17 @@ let fall = false;
 let cool = 0;
 let bones = 3;
 let frozen = 0;
+let blasterActive = false;
+let blasterdistancex = papx - blasterx;
+let blasterdistancey = papy - blastery;
+let blasterangle = Math.atan2(blasterdistancey, blasterdistancex) * (180 / Math.PI);
+let num = 0;
+let laserTimer = 0;
+let laserWidth = 0;
+laser.style.display = "none";
 bone.style.display = "none";
 spaghetti.style.display = "none";
+blaster.style.display = "none";
 
 const keys = {};
 window.addEventListener("keydown", (e) => {
@@ -49,7 +61,7 @@ const loop = setInterval(_ => {
   if (keys["arrowdown"]) papy_movement+= papspeed;
   if (keys["arrowup"]) papy_movement-= papspeed;
 
-  if (frozen <= 0) {
+  if (frozen <= 0 && !blasterActive) {
     box.style.filter = "none";
     if (keys["d"]) x_movement+= 2;
     if (keys["a"]) x_movement-= 2;
@@ -63,10 +75,53 @@ const loop = setInterval(_ => {
       bone.style.display = "block";
     };
     if (keys["e"]) if (!love) x = getRandomInt(0, window.innerWidth - 50), y = getRandomInt(0, window.innerHeight - 70);
+    if (keys["r"] && !love && bones >= 2) {
+      bones -= 2;
+      laserWidth = 0;
+      blasterActive = true;
+      blaster.style.display = "block";
+      blasterx = x;
+      blastery = y;
+      num = 0;
+
+    }
   } else {
-    box.style.filter = "sepia(100%) hue-rotate(170deg) saturate(400%) brightness(1.3)";
+    if (frozen > 0) {
+      box.style.filter = "sepia(100%) hue-rotate(170deg) saturate(400%) brightness(1.3)";
+    }
     x_movement = 0;
     y_movement = 0;
+  }
+
+  if (blasterActive) {
+    if (laserTimer === 0) {
+      num += (blasterangle - num) * 0.1;
+      blaster.style.transform = `rotate(${num - 90}deg)`;
+
+      if (Math.abs(blasterangle - num) < 3) {
+        laserTimer = 20
+        laser.style.display = "block";
+        laser.style.top = (blastery + 10) + "px";
+        laser.style.left = (blasterx + 25) + "px";
+        laser.style.transform = `rotate(${num}deg)`;
+      }
+    } else {
+      laserWidth += 80
+      laser.style.width = laserWidth + "px";
+
+      if (Math.abs(blasterangle - num) < 10) {
+        cool = 100;
+        papx_movement = getRandomInt(-50, 50);
+        papy_movement = getRandomInt(-50, 50);
+      }
+      laserTimer--
+      if (laserTimer <= 0) {
+        blasterActive = false;
+        blaster.style.display = "none";
+        laser.style.display = "none";
+        num = 0;
+      }
+    }
   }
 
   if (boneActive) {
@@ -119,6 +174,8 @@ const loop = setInterval(_ => {
   bone.style.left = bonex + "px";
   spaghetti.style.top = spaghettiy + "px";
   spaghetti.style.left = spaghettix + "px";
+  blaster.style.top = blastery + "px";
+  blaster.style.left = blasterx + "px";
   x_movement *= friction;
   y_movement *= friction;
   papx_movement *= friction;
@@ -127,6 +184,9 @@ const loop = setInterval(_ => {
   y += y_movement;
   papx += papx_movement;
   papy += papy_movement;
+  blasterdistancex = papx - blasterx
+  blasterdistancey = papy - blastery
+  blasterangle = Math.atan2(blasterdistancey, blasterdistancex) * (180 / Math.PI);
   if (x < -50) x = window.innerWidth;
   if (x > window.innerWidth) x = -50;
   if (y < -70) y = window.innerHeight;  
@@ -143,6 +203,6 @@ const loop = setInterval(_ => {
   cool--
   frozen--
   if (bones < 3) {
-    bones+= 0.002
+    bones+= 0.004
   }
 }, 16);
