@@ -28,6 +28,14 @@ body {
   background-color: cyan;
   transform-origin: left center;
   pointer-events: none;
+} #hp1 {
+  position: absolute;
+  text-align: center;
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+} #hp2 {
+  position: absolute;
+  text-align: center;
+  font-family: Papyrus, fantasy;
 } div {
   position: absolute;
   background-size: cover;

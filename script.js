@@ -5,6 +5,8 @@ const spaghetti = document.querySelector("#spaghetti");
 const blaster = document.querySelector("#blaster");
 const laser = document.querySelector("#laser");
 const music = new Audio("song.mp3");
+const hp1 = document.getElementById("hp1");
+const hp2 = document.getElementById("hp2");
 music.loop = true;
 music.volume = 0.5;
 let musicStarted = false;
@@ -13,6 +15,8 @@ let y_movement = 0;
 let papx_movement = 0;
 let papy_movement = 0;
 const friction = 0.9;
+let sansHP = 1.0;
+let papHP = 200.0;
 let x = 100, y = 200;
 let papx = 150, papy = 200;
 let bonex = 0, boney = 0;
@@ -129,6 +133,7 @@ const loop = setInterval(_ => {
           cool = 100;
           papx_movement = getRandomInt(-50, 50);
           papy_movement = getRandomInt(-50, 50);
+          papHP -= 5;
         }
       }
       laserTimer--
@@ -151,6 +156,7 @@ const loop = setInterval(_ => {
       cool = 100;
       spaghettiActive = false;
       spaghetti.style.display = "none";
+      papHP -= 3;
     }
   }
   if (keys["shift"] && cool < 0 && Math.abs(y - papy) < window.innerWidth*0.35 && Math.abs(x - papx) < window.innerWidth*0.35) {
@@ -176,8 +182,9 @@ const loop = setInterval(_ => {
     boneAttackCooldown = 1000;
     let hitRadius = 15 * boneSize;
     if (Math.abs(x - bonex) < hitRadius && Math.abs(y - boney) < hitRadius) {
-    x_movement = getRandomInt(-60, 60);
-    y_movement = getRandomInt(-60, 60);
+      x_movement = getRandomInt(-60, 60);
+      y_movement = getRandomInt(-60, 60);
+      sansHP -= 0.01
     }
     boneangle += 15;;
     bonex = papx + 15;
@@ -209,8 +216,16 @@ const loop = setInterval(_ => {
       spaghettiActive = false;
       spaghetti.style.display = "none";
       frozen = 100;
+      sansHP -= 0.01
     }
   };
+  if (sansHP <= 0) {
+    alert("Papyrus wins!");
+    location.reload();
+  } if (papHP <= 0) {
+    alert("Sans wins!");
+    location.reload();
+  }
   boneangle += 15;
   bone.style.transform = `scale(${boneSize}) rotate(${boneangle}deg)`
   box.style.top = y + "px";
@@ -223,6 +238,12 @@ const loop = setInterval(_ => {
   spaghetti.style.left = spaghettix + "px";
   blaster.style.top = blastery + "px";
   blaster.style.left = blasterx + "px";
+  hp1.textContent = Math.round(sansHP * 100) / 100;
+  hp2.textContent = Math.round(papHP * 100) / 100;
+  hp1.style.top = (y - 40) + "px";
+  hp1.style.left = (x + 25) + "px";
+  hp2.style.top = (papy - 40) + "px";
+  hp2.style.left = (papx + 30) + "px";
   x_movement *= friction;
   y_movement *= friction;
   papx_movement *= friction;
