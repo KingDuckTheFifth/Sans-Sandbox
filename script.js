@@ -16,7 +16,7 @@ let papx_movement = 0;
 let papy_movement = 0;
 const friction = 0.9;
 let sansHP = 1.0;
-let papHP = 200.0;
+let papHP = 640.0;
 let x = 100, y = 200;
 let papx = 150, papy = 200;
 let bonex = 0, boney = 0;
@@ -133,7 +133,7 @@ const loop = setInterval(_ => {
           cool = 100;
           papx_movement = getRandomInt(-50, 50);
           papy_movement = getRandomInt(-50, 50);
-          papHP -= 5;
+          papHP -= 50;
         }
       }
       laserTimer--
@@ -156,7 +156,7 @@ const loop = setInterval(_ => {
       cool = 100;
       spaghettiActive = false;
       spaghetti.style.display = "none";
-      papHP -= 3;
+      papHP -= 20;
     }
   }
   if (keys["shift"] && cool < 0 && Math.abs(y - papy) < window.innerWidth*0.35 && Math.abs(x - papx) < window.innerWidth*0.35) {
