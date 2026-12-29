@@ -31,7 +31,7 @@ body {
 } #hp1 {
   position: absolute;
   text-align: center;
-  font-family: "Comic Sans MS", "Comic Sans", cursive;
+  font-family: "Comic Sans MS", "Comic Sans", "LDFComicSans", cursive;
 } #hp2 {
   position: absolute;
   text-align: center;
