@@ -133,7 +133,7 @@ const loop = setInterval(_ => {
           cool = 100;
           papx_movement = getRandomInt(-50, 50);
           papy_movement = getRandomInt(-50, 50);
-          papHP -= 50;
+          papHP -= 10;
         }
       }
       laserTimer--
